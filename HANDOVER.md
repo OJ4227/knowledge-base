@@ -29,7 +29,7 @@ Build order is in `DESIGN.md` §12. Status:
 |---|---|
 | 1. Scaffold vault | ✅ done |
 | 2. Seed by hand (concepts, ~20–40 companies, threads) | 🚧 **vertical slice only** — validated in Obsidian; needs scaling up |
-| 3. `tools/lint.py` + tests | ✅ done — 47 tests pass (38 lint + 9 `collect_readwise`), 0 errors on the vault |
+| 3. `tools/lint.py` + tests | ✅ done — 130 tests pass across `tools/` (2026-11-29), 0 errors on the vault |
 | 4. Prototype Triage + Enrich prompts | ✅ **Both built, evaluated, and run for real against 88 items. The reviewed Enrich plan was applied successfully.** |
 | 5. Resolve source-delivery decision; build collectors | 🚧 **`collect-readwise` built, tested, run against the live account** (38 sources written). `collect-tavily` and `collect-youtube` not started. |
 | 6. Daily digest (watchlist alerts), then Gardener, then weekly Digest | ⬜ |
@@ -335,7 +335,7 @@ Known, non-blocking items carried forward from Triage (unrelated to the Enrich w
   captures before Triage ever sees them — a plausible source of future fan-out/dedup
   misses on long newsletters. Flagged, not acted on (owner chose current excerpts,
   revisit only if it causes real misses).
-- **The Triage eval suite's 10 golden cases are currently broken** — each references raw
+- *(Fixed 2026-11-29 with frozen fixtures; the following is history.)* **The Triage eval suite's 10 golden cases are currently broken** — each references raw
   `inbox/*.md` capture files by path (e.g.
   `inbox/2026-10-12-oxide-series-d-...--capture.md`), and all of them were deleted by the
   real Triage run above (captures are consumed and removed once Triage processes them, by
@@ -586,13 +586,25 @@ missing-archive warnings); and `git diff --check` passes. Packaged as two logica
 
 ### Resume here — next concrete action
 
-1. Build the daily digest (Stage 4), after settling the two questions under "Daily digest
-   prerequisites" in `meta/ongoing-discussions.md`.
+**Owner decision, 2026-11-29: expanding input sources is the next step**, ahead of the
+daily digest: more Readwise feeds, Tavily, Twitter/X (Reader List), and YouTube.
 
-**State review, 2026-11-29:** lint has 0 errors and 65 warnings. Tests could not run on
-this machine: `.venv` lacks `anthropic` (also `pydantic` and `requests` per `pip list`), so
-reinstall from `tools/requirements-dev.txt`. The reviewed Enrich plan file is not present
-in this checkout (git-ignored). The Readwise watermark is still 2026-10-13.
+1. Owner reviews `meta/review/source-candidates-2026-11-29.md` (nothing subscribed yet).
+2. Before adding long-form volume, decide on the 500-word capture limit; unbatched Triage
+   is the related scaling risk.
+3. Test whether the Reader API returns a YouTube transcript before building
+   `collect-youtube`.
+4. Build `collect-tavily` once the query list is accepted.
+
+**Verified 2026-11-29:** after reinstalling `tools/requirements-dev.txt`, 130 tests pass
+(127 existing plus 3 eval-fixture checks); lint has 0 errors and 65 warnings. Both eval
+suites now read frozen inputs in `tools/evals/fixtures/` (see its README), which fixes the
+missing Triage inputs and Enrich's dependence on the live vault. The paid model evals were
+not re-run. The fixture and runner changes are not yet committed.
+
+**Still open:** the daily digest (see "Daily digest prerequisites" in
+`meta/ongoing-discussions.md`). The reviewed Enrich plan file is not present in this
+checkout (git-ignored). The Readwise watermark is still 2026-10-13.
 
 Other options, lower priority:
 
@@ -600,10 +612,6 @@ Other options, lower priority:
   ~6–10 threads. Large review load; draft in batches into a scratch file for review before
   writing to the vault. `technologies/` now contains one Enrich-created note
   (`Claude Opus 5.5`) but remains thin.
-- **(c) Build `collect-tavily`** — needs a query list decided first (see
-  `meta/ongoing-discussions.md`), then follow `collect_readwise.py`'s pattern (same
-  `meta/collector-state.json`, same `type: capture` inbox output).
-- **(d) Add `collect-youtube`** — needs a starter channel/video list first.
 
 **Correction to a stale fact in this file:** the "3 Readwise onboarding articles" noted
 below under `collect_readwise.py`'s first run were already removed in commit `6abfc3a`
