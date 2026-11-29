@@ -586,7 +586,13 @@ missing-archive warnings); and `git diff --check` passes. Packaged as two logica
 
 ### Resume here — next concrete action
 
-1. Build the daily digest (Stage 4), which can now consume the real Enrich output.
+1. Build the daily digest (Stage 4), after settling the two questions under "Daily digest
+   prerequisites" in `meta/ongoing-discussions.md`.
+
+**State review, 2026-11-29:** lint has 0 errors and 65 warnings. Tests could not run on
+this machine: `.venv` lacks `anthropic` (also `pydantic` and `requests` per `pip list`), so
+reinstall from `tools/requirements-dev.txt`. The reviewed Enrich plan file is not present
+in this checkout (git-ignored). The Readwise watermark is still 2026-10-13.
 
 Other options, lower priority:
 
