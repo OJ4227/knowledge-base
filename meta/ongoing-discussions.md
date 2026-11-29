@@ -10,6 +10,28 @@ Unresolved design work shared across Claude Code sessions. Update an existing se
 the reasoning develops. Once the owner accepts a decision, record it in `DESIGN.md` (or the
 more specific permanent document) and remove the section from this file.
 
+## One knowledge base or two
+
+**Status:** Open. Owner asked on 2026-11-29 whether startup tracking and AI/robotics
+developments should be separate knowledge bases, each sending a digest. `DESIGN.md` §1
+(single vault) stands unless the owner changes it.
+
+**Evidence (`inbox/_triage/2026-10-27.json`, one early, narrow source mix):** 32 of 36
+`business`-tagged items also carry a technology domain; 11 of 33 cited sources yielded
+both deal events (funding, M&A, people moves, shutdowns) and other items; deal events are
+11 of 88 items.
+
+**Claude's recommendation:** keep one vault and collection pipeline; produce two digests
+(technology, startups). The startup purpose is the weaker one: the ≥2-mentions rule tends
+to leave a once-mentioned young company without a note, while several notes created are
+large incumbents. A startup digest should read items directly, including single mentions,
+and the promotion rule for startups may need its own design (not yet decided). Revisit a
+split if startup data needs different access (private deal notes, sharing) or CRM-like
+tooling.
+
+**Next step:** Owner decides; also settle what the startup digest is for (investment,
+partnership, or scouting) and which companies qualify.
+
 ## Daily digest prerequisites
 
 **Status:** Open (raised in the 2026-11-29 state review; nothing accepted).
