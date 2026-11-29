@@ -10,6 +10,24 @@ Unresolved design work shared across Claude Code sessions. Update an existing se
 the reasoning develops. Once the owner accepts a decision, record it in `DESIGN.md` (or the
 more specific permanent document) and remove the section from this file.
 
+## Daily digest prerequisites
+
+**Status:** Open (raised in the 2026-11-29 state review; nothing accepted).
+
+- **Digest input:** Timeline bullets carry event dates, not the date Enrich added them, so
+  "today's Enrich output" cannot be read from the notes. Kept opinions with no `key_link`
+  are not in any note (both threads' `## Key links` are empty). Claude's recommendation: a
+  committed per-run manifest of applied actions plus opinion items, rendered by a
+  deterministic script, adding an LLM only if the output needs synthesis (the latter would
+  change `DESIGN.md` §7, which specifies an LLM stage).
+- **Watchlist ownership:** Enrich-created company notes include seven with
+  `watchlist: true` (Amazon, Apptronik, Cognition, Instinct, Meta, NVIDIA, OpenAI), making
+  10 of 13 companies watchlisted. No watchlist rule was found in the Enrich instructions.
+  Claude's recommendation: owner-only field, new notes default to `false`, owner resets the
+  current values.
+
+**Next step:** Owner decides both before the digest is built.
+
 ## Production scheduling / collector hosting
 
 **Status:** Deferred until the local pipeline is stable, but the shape of the eventual
