@@ -509,6 +509,9 @@ rationale are incorporated into the relevant section of this document.
 
 ## 12. Build order
 
+Priority change (owner, 2026-11-29): expanding input sources (the rest of step 5) comes
+before the daily digest (step 6), so later stages are built against broader input.
+
 1. ✅ Scaffold the vault: folders, `templates/`, `meta/schema.md`, `meta/taxonomy.md`,
    `meta/agent-instructions/`, `meta/sources.md`, starter dashboards, README, `.obsidian/`.
 2. 🚧 Seed by hand: concept notes, ~20–40 companies, core threads. **Vertical slice done**
@@ -516,7 +519,7 @@ rationale are incorporated into the relevant section of this document.
    still to scale up to the full set.
 3. ✅ `tools/lint.py` + pytest fixtures. Errors block; warnings inform. Writes
    `meta/health/lint-report.md`.
-4. Write + prototype the Triage and Enrich prompts against a handful of manually-pasted
+4. ✅ Write + prototype the Triage and Enrich prompts against a handful of manually-pasted
    captures.
 5. Resolve the source-delivery decision; build collectors one at a time (RSS first).
 6. Add the daily digest (with watchlist alerts), then Gardener, then the weekly digest.
