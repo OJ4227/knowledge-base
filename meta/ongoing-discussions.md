@@ -26,7 +26,7 @@ more specific permanent document) and remove the section from this file.
   Claude's recommendation: owner-only field, new notes default to `false`, owner resets the
   current values.
 
-**Next step:** Owner decides both before the digest is built.
+**Next step:** Owner decides both before the digest is built (now after source expansion).
 
 ## Production scheduling / collector hosting
 
@@ -81,8 +81,16 @@ before-code questions for the other collectors.
   content automatically once it starts flowing, no code change needed — but nothing to
   verify against yet.
 
-**Next step:** Decide the Tavily query list and/or the YouTube channel list, then build
-those two collectors following `collect_readwise.py`'s pattern.
+- Whether to add sources in waves (Claude's recommendation: yes, measuring volume and cost
+  after the first) or all at once.
+- Whether a separate `collect-youtube` is needed: Reader may supply transcripts through
+  the existing collector (unverified). This would change `DESIGN.md` §7 if accepted.
+- The 500-word capture limit and unbatched Triage, given more and longer sources.
+
+Candidates for all of these are in `meta/review/source-candidates-2026-11-29.md`.
+Expanding sources is the owner's chosen next step (2026-11-29).
+
+**Next step:** Owner reviews the candidates; test one YouTube video through the Reader API.
 
 ## Paid company-data APIs
 
