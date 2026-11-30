@@ -29,8 +29,21 @@ and the promotion rule for startups may need its own design (not yet decided). R
 split if startup data needs different access (private deal notes, sharing) or CRM-like
 tooling.
 
-**Next step:** Owner decides; also settle what the startup digest is for (investment,
-partnership, or scouting) and which companies qualify.
+**Owner input, 2026-11-29:** startup tracking is for general scouting, so the ≥2-mentions
+rule works against it. The owner plans to track startups in other sectors later and asked
+whether that is the point to split, or whether an early split is easier.
+
+**Claude's view:** don't split now. The pipeline is still changing, so two copies would
+mean every fix made twice. Decide when the next sector is chosen: sectors that share
+AI/robotics concepts and sources (e.g. AI in healthcare) fit one vault; unrelated ones
+(e.g. non-AI fintech) are the real case for a split. Meanwhile, keep a later split cheap by
+making the pipeline's vault-specific inputs (taxonomy, sources, rules) configuration rather
+than code. Separately, startups need a first-mention path: Claude's proposal is that a
+young private company with a scouting-relevant event (funding, launch, leaving stealth)
+gets a company note on first mention, with incumbents still under the ≥2 rule. This would
+change `DESIGN.md` §2 and needs a definition of "startup".
+
+**Next step:** Owner names the likely next sectors and decides on the first-mention rule.
 
 ## Daily digest prerequisites
 
