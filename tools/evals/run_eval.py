@@ -4,8 +4,8 @@
 THIS SCRIPT COSTS REAL MONEY ON EVERY RUN — it calls the Anthropic API once per
 invocation. Never invoked by pytest or the pre-commit hook.
 
-Runs Triage once over the union of every golden case's input captures (never against the
-live inbox/), scores each case's deterministic checks against the result, and prints a
+Runs Triage once over the union of every golden case's input captures (read from the frozen
+copies in fixtures/triage/, never the live inbox/), scores each case's deterministic checks against the result, and prints a
 per-case pass/fail table plus token counts and estimated cost. Use --model to compare
 models on the same prompt and corpus:
 
@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import triage as tg
 
 CASES_DIR = Path(__file__).resolve().parent / "cases" / "triage"
+FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures" / "triage"
 
 # $/MTok (input, output) — kept here rather than queried live, since this is a planning
 # estimate, not a billing record. Update when pricing changes.
@@ -66,8 +67,8 @@ def union_inputs(cases: list[dict]) -> list[str]:
 
 def run_triage_over(rel_paths: list[str], model: str,
                      effort: str = tg.DEFAULT_EFFORT) -> tuple[tg.TriageResult, object]:
-    captures = [tg.Capture(path=tg.ROOT / rel, rel=rel,
-                            body=(tg.ROOT / rel).read_text(encoding="utf-8"))
+    captures = [tg.Capture(path=FIXTURE_ROOT / rel, rel=rel,
+                            body=(FIXTURE_ROOT / rel).read_text(encoding="utf-8"))
                 for rel in rel_paths]
     prompt = tg.build_prompt(captures)
 

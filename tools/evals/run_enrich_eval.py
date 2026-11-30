@@ -8,12 +8,12 @@ Runs Enrich once over the union of every golden case's items (selected from a re
 output file by item id), scores each case's deterministic structural checks against the
 model's *accepted* actions (after the same hard-guard validation an Enrich preview runs —
 rejected actions never count toward a case), and prints a per-case pass/fail table
-plus token counts and estimated cost. Runs against the real vault index, read-only — no
-file is ever written by this script, regardless of what the model proposes.
+plus token counts and estimated cost. Runs against the frozen vault in fixtures/enrich/,
+read-only — no file is ever written by this script, regardless of what the model proposes.
 
 Usage:
     python tools/evals/run_enrich_eval.py
-    python tools/evals/run_enrich_eval.py --input inbox/_triage/2026-10-27.json
+    python tools/evals/run_enrich_eval.py --input path/to/other-triage-run.json
     python tools/evals/run_enrich_eval.py --model claude-sonnet-5
     python tools/evals/run_enrich_eval.py --case figure-series-c-existing-note
 
@@ -39,7 +39,8 @@ import enrich_resolve as er
 import lint
 
 CASES_DIR = Path(__file__).resolve().parent / "cases" / "enrich"
-DEFAULT_INPUT = en.ROOT / "inbox" / "_triage" / "2026-10-27.json"
+FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures" / "enrich"
+DEFAULT_INPUT = FIXTURE_ROOT / "inbox" / "_triage" / "2026-10-27.json"
 EVAL_MAX_TOKENS = 20_000  # enough for successful full runs; bounds pathological output loops
 
 MODEL_PRICES = {
@@ -118,6 +119,15 @@ def consume_with_progress(stream, report_every_seconds: float = 15.0):
     return stream.get_final_message()
 
 
+def load_fixture_state():
+    """Vault state as it was when the cases were written; a fresh copy on every call."""
+    return (
+        er.build_vault_index(FIXTURE_ROOT),
+        er.load_pending_store(FIXTURE_ROOT / "meta" / "pending-entities.md"),
+        en.load_rejected_pairs(FIXTURE_ROOT / "meta" / "rejected-links.md"),
+    )
+
+
 def run_enrich_over(item_ids: list[str], input_path: Path, model: str,
                      effort: str = en.tg.DEFAULT_EFFORT,
                      max_tokens: int = EVAL_MAX_TOKENS,
@@ -132,8 +142,7 @@ def run_enrich_over(item_ids: list[str], input_path: Path, model: str,
         raise SystemExit(1)
     items = [by_id[i] for i in item_ids]
 
-    index = er.build_vault_index(en.ROOT)
-    pending = er.load_pending_store()
+    index, pending, rejected_pairs = load_fixture_state()
     batches = (en.make_batches(items, batch_size, index, max_entities)
                if batch_size else [items])
 
@@ -145,7 +154,6 @@ def run_enrich_over(item_ids: list[str], input_path: Path, model: str,
         raise SystemExit(1)
 
     started = time.perf_counter()
-    rejected_pairs = en.load_rejected_pairs()
     accepted: list[en.EnrichAction] = []
     rejected: list[en.Rejection] = []
     usage_totals = SimpleNamespace(
