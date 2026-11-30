@@ -600,7 +600,7 @@ daily digest: more Readwise feeds, Tavily, Twitter/X (Reader List), and YouTube.
 (127 existing plus 3 eval-fixture checks); lint has 0 errors and 65 warnings. Both eval
 suites now read frozen inputs in `tools/evals/fixtures/` (see its README), which fixes the
 missing Triage inputs and Enrich's dependence on the live vault. The paid model evals were
-not re-run. The fixture and runner changes are not yet committed.
+not re-run. Committed locally as `345c724` (fixtures) and `4f98ee1` (source candidates); not pushed.
 
 **Still open:** the daily digest (see "Daily digest prerequisites" in
 `meta/ongoing-discussions.md`). The reviewed Enrich plan file is not present in this
